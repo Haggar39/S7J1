@@ -1,19 +1,15 @@
 class User < ApplicationRecord
 
+  has_many :events, foreign_key: 'admin_id'
   has_many :attendances
-  has_many :events, through: :attendances
+  has_many :attended_events, through: :attendances, source: :event
 
-  has_many :administered_events,
-           foreign_key: 'admin_id',
-           class_name: 'Event'
+  validates :email, presence: true
 
-  validates :first_name, presence: true
-  validates :last_name, presence: true
-  validates :description, presence: true
+  after_create :welcome_send
 
-end
-after_create :welcome_send
+  def welcome_send
+    UserMailer.welcome_email(self).deliver_now
+  end
 
-def welcome_send
-  UserMailer.welcome_email(self).deliver_now
 end

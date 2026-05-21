@@ -68,3 +68,6 @@ gem 'faker'
 group :development do
   gem 'letter_opener'
 end
+gem 'faker'
+gem 'letter_opener', group: :development
+gem 'dotenv-rails'

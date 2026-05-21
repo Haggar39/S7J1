@@ -3,9 +3,10 @@ class Attendance < ApplicationRecord
   belongs_to :user
   belongs_to :event
 
-end
-after_create :attendance_send
+  after_create :attendance_send
 
-def attendance_send
-  AttendanceMailer.attendance_email(self).deliver_now
+  def attendance_send
+    AttendanceMailer.attendance_email(self).deliver_now
+  end
+
 end
