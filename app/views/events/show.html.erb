@@ -1,0 +1,48 @@
+<div class="card">
+
+  <div class="card-body">
+
+    <h1>
+      <%= @event.title %>
+    </h1>
+
+    <hr>
+
+    <p>
+      <strong>Description :</strong><br>
+      <%= @event.description %>
+    </p>
+
+    <p>
+      <strong>Lieu :</strong>
+      <%= @event.location %>
+    </p>
+
+    <p>
+      <strong>Prix :</strong>
+      <%= @event.price %> €
+    </p>
+
+    <p>
+      <strong>Date :</strong>
+      <%= @event.start_date %>
+    </p>
+
+    <p>
+      <strong>Durée :</strong>
+      <%= @event.duration %> minutes
+    </p>
+
+    <p>
+      <strong>Participants :</strong>
+      <%= @event.participants.count %>
+    </p>
+
+    <p>
+      <strong>Créateur :</strong>
+      <%= @event.admin.email %>
+    </p>
+
+  </div>
+
+</div>

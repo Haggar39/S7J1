@@ -1,0 +1,50 @@
+<h1>Mon profil</h1>
+
+<div class="card mb-4">
+
+  <div class="card-body">
+
+    <p>
+      <strong>Prénom :</strong>
+      <%= @user.first_name %>
+    </p>
+
+    <p>
+      <strong>Nom :</strong>
+      <%= @user.last_name %>
+    </p>
+
+    <p>
+      <strong>Email :</strong>
+      <%= @user.email %>
+    </p>
+
+    <p>
+      <strong>Description :</strong><br>
+      <%= @user.description %>
+    </p>
+
+    <%= link_to "Modifier email/mot de passe",
+    edit_user_registration_path,
+    class: "btn btn-dark" %>
+
+  </div>
+
+</div>
+
+<h2>Mes événements</h2>
+
+<ul class="list-group">
+
+  <% @user.events.each do |event| %>
+
+    <li class="list-group-item">
+
+      <%= link_to event.title,
+      event_path(event) %>
+
+    </li>
+
+  <% end %>
+
+</ul>
