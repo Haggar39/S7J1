@@ -20,7 +20,7 @@ gem "stimulus-rails"
 gem "jbuilder"
 
 # Assets / images
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.0"
 
 # Cache / jobs / cable (Rails 8 default stack)
 gem "solid_cache"
